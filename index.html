@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smaho Deckのダウンロードと、AndroidをWindowsの操作パネルとして使うための接続手順。">
+  <title>Smaho Deck ダウンロード</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, "Yu Gothic UI", Meiryo, sans-serif;
+      background: #15191c;
+      color: #f2f5f4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 38rem); margin-inline: auto; padding-block: clamp(2rem, 8vw, 5rem); }
+    h1 { font-size: clamp(2.25rem, 10vw, 3.5rem); line-height: 1.1; letter-spacing: -.04em; margin: 0; }
+    p, li { line-height: 1.65; }
+    .intro { margin: .875rem 0 1.75rem; color: #c4cfcd; }
+    .download {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 3.5rem;
+      padding: .75rem 1rem;
+      border-radius: .75rem;
+      background: #99e5d0;
+      color: #102821;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+    .download:hover { background: #b5efdf; }
+    a:focus-visible { outline: 3px solid #99e5d0; outline-offset: 4px; }
+    .hint { color: #c4cfcd; margin: .7rem 0 0; }
+    .setup {
+      margin-top: 2rem;
+      padding: 1.125rem;
+      border: 1px solid #43514f;
+      border-radius: .875rem;
+      background: #20272a;
+    }
+    h2 { margin: 0; font-size: 1.125rem; }
+    ol { margin: .75rem 0 0; padding-inline-start: 1.4rem; }
+    li + li { margin-top: .5rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: #b1e5d8;
+      text-underline-offset: .2em;
+    }
+    details { margin-top: 1.25rem; border-top: 1px solid #43514f; }
+    summary { padding: .75rem 0; min-height: 2.75rem; cursor: pointer; }
+    details p { margin: 0 0 1rem; color: #c4cfcd; }
+    details a { color: #b1e5d8; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Smaho Deck</h1>
+    <p class="intro">AndroidスマホをWindowsの操作パネルに。アプリの起動やショートカットを手元から操作できます。</p>
+    <p class="download" role="status">Android版の配布準備中</p>
+    <p class="hint">Windows版とAndroid版の準備ができ次第、このページから入手できます。</p>
+
+    <section class="setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">インストールしたら</h2>
+      <ol>
+        <li>WindowsとAndroidを同じWi-FiまたはLANにつなぎます。</li>
+        <li>Windowsで「スマホを接続」から「インストール済み・接続用QRへ」を押します。</li>
+        <li>AndroidのSmaho Deckを開き、「WindowsのQRで接続」または「PCのQRを読む」を押して読み取ります。</li>
+      </ol>
+    </section>
+
+
+    <details>
+      <summary>インストールを許可する画面が出たら</summary>
+      <p>このページから取得したSmaho DeckのAPKであることを確認し、Androidの案内に従ってダウンロード元のアプリにインストールを許可してください。</p>
+      <p><a href="https://support.google.com/android/answer/9457058?hl=ja">Androidでアプリを入手する方法</a></p>
+    </details>
+    <details>
+      <summary>PCに接続できないとき</summary>
+      <p>WindowsとAndroidのSmaho Deckを更新し、両方を同じネットワークに接続してください。Windowsに接続用QRを表示し、AndroidのSmaho Deckでもう一度読み取ります。</p>
+    </details>
+  </main>
+</body>
+</html>
