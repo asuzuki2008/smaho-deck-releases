@@ -3,87 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Smaho Deckのダウンロードと、AndroidをWindowsの操作パネルとして使うための接続手順。">
-  <title>Smaho Deck ダウンロード</title>
+  <meta name="description" content="AndroidをWindowsの操作パネルにする無料アプリ。PCの切り替え、画面のカスタマイズ、QRでの接続に対応します。">
+  <meta name="theme-color" content="#11191d">
+  <title>Smaho Deck | AndroidからWindowsを操作</title>
+  <link rel="icon" href="smaho-deck.png">
   <style>
     :root {
       color-scheme: dark;
-      font-family: system-ui, "Yu Gothic UI", Meiryo, sans-serif;
-      background: #15191c;
-      color: #f2f5f4;
+      font-family: "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+      background: #11191d;
+      color: #eef5f4;
+      --muted: #b0c3c2;
+      --mint: #a7ebd9;
+      --line: #405454;
+      --surface: #1a2729;
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { width: min(100% - 2rem, 38rem); margin-inline: auto; padding-block: clamp(2rem, 8vw, 5rem); }
-    h1 { font-size: clamp(2.25rem, 10vw, 3.5rem); line-height: 1.1; letter-spacing: -.04em; margin: 0; }
-    p, li { line-height: 1.65; }
-    .intro { margin: .875rem 0 1.75rem; color: #c4cfcd; }
-    .download {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 3.5rem;
-      padding: .75rem 1rem;
-      border-radius: .75rem;
-      background: #99e5d0;
-      color: #102821;
-      font-weight: 750;
-      text-align: center;
-      text-decoration: none;
+    .shell { width: min(100% - 3rem, 66rem); margin-inline: auto; }
+    a { color: var(--mint); text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    header, footer { padding: 1rem 0; }
+    header { border-bottom: 1px solid #2e4042; }
+    header .shell, footer .shell {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap;
     }
-    .download:hover { background: #b5efdf; }
-    a:focus-visible { outline: 3px solid #99e5d0; outline-offset: 4px; }
-    .hint { color: #c4cfcd; margin: .7rem 0 0; }
-    .setup {
-      margin-top: 2rem;
-      padding: 1.125rem;
-      border: 1px solid #43514f;
-      border-radius: .875rem;
-      background: #20272a;
+    .brand { display: inline-flex; align-items: center; gap: .625rem; font-weight: 750; }
+    .brand img { width: 32px; height: 32px; }
+    nav { display: flex; gap: .25rem 1.125rem; align-items: center; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem);
+      align-items: center; min-height: 29rem; padding-block: clamp(3rem, 8vw, 6rem);
     }
-    h2 { margin: 0; font-size: 1.125rem; }
-    ol { margin: .75rem 0 0; padding-inline-start: 1.4rem; }
-    li + li { margin-top: .5rem; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      color: #b1e5d8;
-      text-underline-offset: .2em;
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(2.4rem, 6.3vw, 4.75rem); line-height: 1; letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.35; }
+    h3 { font-size: 1.1rem; }
+    p, li { line-height: 1.75; }
+    .lead { margin-top: 1rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .intro { margin-top: .65rem; max-width: 30rem; }
+    .action {
+      display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.45rem;
+      padding: .55rem 1.15rem; border-radius: .65rem; background: var(--mint);
+      color: #122624; font-weight: 750; text-decoration: none;
     }
-    details { margin-top: 1.25rem; border-top: 1px solid #43514f; }
-    summary { padding: .75rem 0; min-height: 2.75rem; cursor: pointer; }
-    details p { margin: 0 0 1rem; color: #c4cfcd; }
-    details a { color: #b1e5d8; text-underline-offset: .2em; }
+    .action:hover { background: #cbf8ee; }
+    .deck {
+      padding: .72rem; border: 1px solid #536b69; border-radius: 1.6rem;
+      background: #142023; box-shadow: 0 1rem 2.25rem #05090980, inset 0 1px #91c0b33b;
+    }
+    .deck-bar { display: flex; align-items: center; gap: .5rem; margin-bottom: .7rem; font-size: .75rem; }
+    .deck-bar span { border-radius: .45rem; padding: .32rem .6rem; color: var(--muted); border: 1px solid var(--line); }
+    .deck-bar .active { color: #122624; background: var(--mint); font-weight: 700; border-color: transparent; }
+    .deck-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+    .key {
+      display: grid; place-content: center; justify-items: center; gap: .3rem; min-height: clamp(3.7rem, 8vw, 5.6rem);
+      border: 1px solid #496765; border-radius: .65rem; background: linear-gradient(150deg, #273e40, #19262a);
+      color: #c7ede6; box-shadow: inset 0 1px #f5ffff18, 0 2px #071316; font-size: clamp(.65rem, 1.7vw, .83rem);
+    }
+    .key b { color: var(--mint); font-size: 1.3rem; line-height: 1; }
+    figcaption { text-align: center; margin-top: .75rem; color: var(--muted); font-size: .85rem; }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(1.6rem, 5vw, 2.75rem); }
+    .platforms, .features {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem;
+    }
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
+    .card p { margin-top: .38rem; }
+    .status { color: var(--mint); font-weight: 700; }
+    .section > p, ol { margin-top: .85rem; }
+    ol { padding-inline-start: 1.4rem; }
+    li + li { margin-top: .45rem; }
+    footer { border-top: 1px solid var(--line); font-size: .875rem; }
+    @media (max-width: 46rem) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      figure { width: min(100%, 28rem); }
+      .features { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 32rem) {
+      .shell { width: calc(100% - 2rem); }
+      .platforms { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Smaho Deck</h1>
-    <p class="intro">AndroidスマホをWindowsの操作パネルに。アプリの起動やショートカットを手元から操作できます。</p>
-    <p class="download" role="status">Android版の配布準備中</p>
-    <p class="hint">Windows版とAndroid版の準備ができ次第、このページから入手できます。</p>
+  <header>
+    <div class="shell">
+      <div class="brand"><img src="smaho-deck.png" alt="" width="32" height="32">Smaho Deck</div>
+      <nav aria-label="ページ内メニュー">
+        <a href="#download">入手方法</a>
+        <a href="#setup">接続手順</a>
+        <a href="#feedback">報告・要望</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-heading">
+      <div>
+        <h1 id="page-heading">Smaho Deck</h1>
+        <p class="lead">Androidを、Windowsの操作パネルに。</p>
+        <p class="intro muted">アプリの起動やショートカットを、スマホのボタンから。複数のPCを登録して、操作するPCをワンタップで切り替えられます。</p>
+        <a class="action" href="#download">対応端末と配布状況</a>
+      </div>
+      <figure>
+        <div class="deck" aria-hidden="true">
+          <div class="deck-bar"><span class="active">PC 1</span><span>PC 2</span></div>
+          <div class="deck-keys">
+            <div class="key"><b>▤</b>メモ帳</div>
+            <div class="key"><b>⧉</b>コピー</div>
+            <div class="key"><b>⌕</b>検索</div>
+            <div class="key"><b>▶</b>再生</div>
+            <div class="key"><b>♪</b>音量</div>
+            <div class="key"><b>09:41</b>時計</div>
+          </div>
+        </div>
+        <figcaption>Androidの操作画面イメージ</figcaption>
+      </figure>
+    </section>
 
-    <section class="setup" aria-labelledby="setup-heading">
-      <h2 id="setup-heading">インストールしたら</h2>
+    <section class="section" id="download" aria-labelledby="download-heading">
+      <h2 id="download-heading">入手方法</h2>
+      <p class="muted">Windows版とAndroid版を無料で配布する予定です。</p>
+      <div class="platforms">
+        <article class="card">
+          <h3>Windows x64</h3>
+          <p class="muted">デッキを編集し、スマホから操作を受け取ります。</p>
+          <p class="status">配布準備中</p>
+        </article>
+        <article class="card">
+          <h3>Android 7.0以降</h3>
+          <p class="muted">PCを切り替えながら、設定したボタンを操作します。</p>
+          <p class="status">配布準備中</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-heading">
+      <h2 id="features-heading">できること</h2>
+      <div class="features">
+        <article class="card">
+          <h3>よく使う操作をまとめる</h3>
+          <p class="muted">アプリやフォルダーを開く、ショートカットを送る、音量を変える。</p>
+        </article>
+        <article class="card">
+          <h3>自分のデッキを作る</h3>
+          <p class="muted">テーマやアイコンを選び、時計やPCの使用状況も配置できます。</p>
+        </article>
+        <article class="card">
+          <h3>登録したPCを切り替える</h3>
+          <p class="muted">PCごとにデッキを作り、AndroidのPC一覧から切り替えます。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">PCとスマホをつなぐ</h2>
       <ol>
-        <li>WindowsとAndroidを同じWi-FiまたはLANにつなぎます。</li>
-        <li>Windowsで「スマホを接続」から「インストール済み・接続用QRへ」を押します。</li>
-        <li>AndroidのSmaho Deckを開き、「WindowsのQRで接続」または「PCのQRを読む」を押して読み取ります。</li>
+        <li>Windows版とAndroid版をインストールし、PCとスマホを同じネットワークにつなぎます。</li>
+        <li>Windowsで「スマホを接続」を開き、「接続用QRへ」を押します。</li>
+        <li>Androidで「WindowsのQRで接続」または「PCのQRを読む」を選び、Windowsに表示したQRを読み取ります。</li>
       </ol>
     </section>
 
-
-    <details>
-      <summary>インストールを許可する画面が出たら</summary>
-      <p>このページから取得したSmaho DeckのAPKであることを確認し、Androidの案内に従ってダウンロード元のアプリにインストールを許可してください。</p>
-      <p><a href="https://support.google.com/android/answer/9457058?hl=ja">Androidでアプリを入手する方法</a></p>
-    </details>
-    <details>
-      <summary>PCに接続できないとき</summary>
-      <p>WindowsとAndroidのSmaho Deckを更新し、両方を同じネットワークに接続してください。Windowsに接続用QRを表示し、AndroidのSmaho Deckでもう一度読み取ります。</p>
-    </details>
+    <section class="section" id="feedback" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">不具合報告と改善要望</h2>
+      <p class="muted">投稿にはGitHubアカウントが必要です。公開されるため、接続用QRや個人情報は載せないでください。</p>
+      <nav aria-label="フィードバック">
+        <a href="https://github.com/asuzuki2008/smaho-deck-releases/issues/new?template=bug.md">不具合を報告</a>
+        <a href="https://github.com/asuzuki2008/smaho-deck-releases/issues/new?template=feature.md">改善要望を送る</a>
+      </nav>
+    </section>
   </main>
+  <footer>
+    <div class="shell">
+      <p class="muted">Smaho DeckはAndroid Stream Deskをベースにしています。</p>
+      <a href="https://github.com/aniadev/android-stream-desk">フォーク元</a>
+    </div>
+  </footer>
 </body>
 </html>
