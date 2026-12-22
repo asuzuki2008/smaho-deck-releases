@@ -50,20 +50,11 @@
       color: #122624; font-weight: 750; text-decoration: none;
     }
     .action:hover { background: #cbf8ee; }
-    .deck {
-      padding: .72rem; border: 1px solid #536b69; border-radius: 1.6rem;
-      background: #142023; box-shadow: 0 1rem 2.25rem #05090980, inset 0 1px #91c0b33b;
+    .deck-preview {
+      display: block; border: 1px solid #536b69; border-radius: .9rem;
+      background: #142023; box-shadow: 0 1rem 2.25rem #05090980; overflow: hidden;
     }
-    .deck-bar { display: flex; align-items: center; gap: .5rem; margin-bottom: .7rem; font-size: .75rem; }
-    .deck-bar span { border-radius: .45rem; padding: .32rem .6rem; color: var(--muted); border: 1px solid var(--line); }
-    .deck-bar .active { color: #122624; background: var(--mint); font-weight: 700; border-color: transparent; }
-    .deck-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
-    .key {
-      display: grid; place-content: center; justify-items: center; gap: .3rem; min-height: clamp(3.7rem, 8vw, 5.6rem);
-      border: 1px solid #496765; border-radius: .65rem; background: linear-gradient(150deg, #273e40, #19262a);
-      color: #c7ede6; box-shadow: inset 0 1px #f5ffff18, 0 2px #071316; font-size: clamp(.65rem, 1.7vw, .83rem);
-    }
-    .key b { color: var(--mint); font-size: 1.3rem; line-height: 1; }
+    .deck-preview img { display: block; width: 100%; height: auto; }
     figcaption { text-align: center; margin-top: .75rem; color: var(--muted); font-size: .85rem; }
     .section { border-top: 1px solid var(--line); padding-block: clamp(1.6rem, 5vw, 2.75rem); }
     .platforms, .features {
@@ -108,18 +99,10 @@
         <a class="action" href="#download">対応端末と配布状況</a>
       </div>
       <figure>
-        <div class="deck" aria-hidden="true">
-          <div class="deck-bar"><span class="active">PC 1</span><span>PC 2</span></div>
-          <div class="deck-keys">
-            <div class="key"><b>▤</b>メモ帳</div>
-            <div class="key"><b>⧉</b>コピー</div>
-            <div class="key"><b>⌕</b>検索</div>
-            <div class="key"><b>▶</b>再生</div>
-            <div class="key"><b>♪</b>音量</div>
-            <div class="key"><b>09:41</b>時計</div>
-          </div>
-        </div>
-        <figcaption>Androidの操作画面イメージ</figcaption>
+        <a class="deck-preview" href="android-deck.png" aria-label="Android版の操作画面を拡大表示">
+          <img src="android-deck.png" width="1440" height="720" alt="左側にメインPCとサブPCの選択ボタン、右側にメモ帳や音量などの操作ボタンを並べた横向きのデッキ">
+        </a>
+        <figcaption>Android版の操作画面（サンプル設定）</figcaption>
       </figure>
     </section>
 
