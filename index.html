@@ -64,6 +64,10 @@
     .card { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
     .card p { margin-top: .38rem; }
     .status { color: var(--mint); font-weight: 700; }
+    .install-note { margin-top: 1rem; padding-inline-start: .85rem; border-inline-start: 2px solid #b69261; }
+    .install-note-title { color: #ffddaa; font-weight: 700; }
+    .install-note details { margin-top: .4rem; }
+    .install-note summary { padding-block: .65rem; cursor: pointer; color: var(--mint); }
     .section > p, ol { margin-top: .85rem; }
     ol { padding-inline-start: 1.4rem; }
     li + li { margin-top: .45rem; }
@@ -114,6 +118,15 @@
           <h3>Windows x64</h3>
           <p class="muted">デッキを編集し、スマホから操作を受け取ります。</p>
           <p class="status">配布準備中</p>
+          <div class="install-note">
+            <p class="install-note-title">インストール前に</p>
+            <p>Windows版のインストーラーは未署名です。SmartScreenの警告が出たり、Windowsの設定によって実行がブロックされたりすることがあります。</p>
+            <details>
+              <summary>警告が出たときの確認方法</summary>
+              <p>「WindowsによってPCが保護されました」などの表示が出たら、入手元を確認してください。配布開始後はこのページから公式のGitHub Releasesに案内し、ファイルの照合用の値（SHA-256）も公開します。</p>
+              <p>会社や学校のPCで実行できない場合は、管理者に確認してください。<a href="https://learn.microsoft.com/ja-jp/windows/apps/package-and-deploy/smartscreen-reputation">SmartScreenについて（Microsoft）</a></p>
+            </details>
+          </div>
         </article>
         <article class="card">
           <h3>Android 7.0以降</h3>
