@@ -112,26 +112,26 @@
 
     <section class="section" id="download" aria-labelledby="download-heading">
       <h2 id="download-heading">入手方法</h2>
-      <p class="muted">Windows版とAndroid版を無料で配布する予定です。</p>
+      <p class="muted">Windows版とAndroid版を無料で配布しています。AndroidからはPC 2台と、各PCの先頭2ページを操作できます。</p>
       <div class="platforms">
         <article class="card">
           <h3>Windows x64</h3>
           <p class="muted">デッキを編集し、スマホから操作を受け取ります。</p>
-          <p class="status">配布準備中</p>
           <div class="install-note">
             <p class="install-note-title">インストール前に</p>
             <p>Windows版のインストーラーは未署名です。SmartScreenの警告が出たり、Windowsの設定によって実行がブロックされたりすることがあります。</p>
             <details>
               <summary>警告が出たときの確認方法</summary>
-              <p>「WindowsによってPCが保護されました」などの表示が出たら、入手元を確認してください。配布開始後はこのページから公式のGitHub Releasesに案内し、ファイルの照合用の値（SHA-256）も公開します。</p>
+              <p>「WindowsによってPCが保護されました」などの表示が出たら、このページから案内するGitHub Releasesで入手したファイルか確認してください。</p>
+              <p><a href="https://github.com/asuzuki2008/smaho-deck-releases/releases/download/v1.6.17/SHA256SUMS.txt">SHA256SUMS.txt</a>の値と、ダウンロードしたファイルのSHA-256を照合できます。値が異なる場合は実行を中止してください。</p>
               <p><a href="https://learn.microsoft.com/ja-jp/windows/apps/package-and-deploy/smartscreen-reputation">SmartScreenについて（Microsoft）</a></p>
             </details>
           </div>
+          <a class="action" href="https://github.com/asuzuki2008/smaho-deck-releases/releases/download/v1.6.17/Smaho-Deck-Windows-x64-setup.exe">Windows版をダウンロード</a>
         </article>
         <article class="card">
           <h3>Android 7.0以降</h3>
           <p class="muted">PCを切り替えながら、設定したボタンを操作します。</p>
-          <p class="status">配布準備中</p>
           <div class="install-note">
             <p class="install-note-title">インストール前に</p>
             <p>Android版は署名済みのAPKです。Google Play以外から入手するため、ブラウザーなどに「不明なアプリのインストール」の許可を求められることがあります。</p>
@@ -148,6 +148,7 @@
               <p>開発者が配布ファイルを確認し、誤検知と判断した場合はGoogleに再審査を申請します。</p>
             </details>
           </div>
+          <a class="action" href="https://github.com/asuzuki2008/smaho-deck-releases/releases/download/v1.6.17/Smaho-Deck-Android.apk">Android版をダウンロード</a>
         </article>
       </div>
     </section>
@@ -182,7 +183,7 @@
     <section class="section" id="feedback" aria-labelledby="feedback-heading">
       <h2 id="feedback-heading">不具合報告と改善要望</h2>
       <p class="muted">投稿にはGitHubアカウントが必要です。公開されるため、接続用QRや個人情報は載せないでください。</p>
-      <nav aria-label="フィードバック">
+      <nav aria-label="フィードバック"><a href="https://github.com/asuzuki2008/smaho-deck-releases/releases/tag/v1.6.17">リリースノートとチェックサム</a>
         <a href="https://github.com/asuzuki2008/smaho-deck-releases/issues/new?template=bug.md">不具合を報告</a>
         <a href="https://github.com/asuzuki2008/smaho-deck-releases/issues/new?template=feature.md">改善要望を送る</a>
       </nav>
